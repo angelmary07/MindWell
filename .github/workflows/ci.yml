@@ -1,0 +1,41 @@
+name: MindNest Full-Stack CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify-ecosystem:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies (database, app, website, admin)
+        run: |
+          npm --prefix database ci || npm --prefix database install
+          npm --prefix app ci || npm --prefix app install
+          npm --prefix website ci || npm --prefix website install
+          npm --prefix admin ci || npm --prefix admin install
+
+      - name: Generate Prisma Client & setup SQLite schema
+        run: npm --prefix database run prisma:generate && npm --prefix database run prisma:push
+        env:
+          DATABASE_URL: "file:./dev.db"
+
+      - name: Type-check all 4 workspaces
+        run: npm run lint
+
+      - name: Run database API integration tests (Vitest + Supertest)
+        run: npm --prefix database test
+
+      - name: Production build (database, app, website, admin)
+        run: npm run build

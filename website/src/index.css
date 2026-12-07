@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #B8A5D3;
+  --color-primary-container: #EDE7F6;
+  --color-primary-deep: #675780;
+  --color-secondary: #C8D8C0;
+  --color-secondary-container: #E5F6DD;
+  --color-surface: #FFF7EB;
+  --color-surface-low: #F8F0E4;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface: #554A61;
+  --color-on-surface-muted: #655A71;
+  --color-outline: #E8E4E9;
+  --color-night: #221439;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "DM Sans", "Poppins", sans-serif;
+  background-color: #FFF7EB;
+  color: #554A61;
+  -webkit-font-smoothing: antialiased;
+}

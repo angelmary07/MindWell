@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindNest — Splash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a3e8e0b4b84c0844===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-lavender': '#B8A5D3',
+        'light-lavender': '#EDE7F6',
+        'sage-green': '#C8D8C0',
+        'warm-cream': '#FFF7EB',
+        'white': '#FFFFFF',
+        'deep-plum': '#554A61',
+        'soft-grey': '#E8E4E9',
+        'primary': '#B8A5D3',
+        'on-primary': '#221439',
+        'primary-container': '#EDE7F6',
+        'on-primary-container': '#38294F',
+        'primary-deep': '#675780',
+        'on-primary-deep': '#FFFFFF',
+        'secondary': '#C8D8C0',
+        'on-secondary': '#121F10',
+        'secondary-container': '#E5F6DD',
+        'on-secondary-container': '#273423',
+        'tertiary': '#554A61',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FFF7EB',
+        'on-surface': '#554A61',
+        'on-surface-muted': '#655A71',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F0E4',
+        'surface-container': '#EDE7F6',
+        'surface-container-high': '#E8E4E9',
+        'outline': '#998CA5',
+        'outline-variant': '#E8E4E9',
+        'night-surface': '#221439',
+        'on-night-surface': '#F7EDFF',
+        'night-container': '#38294F',
+        'on-night-container': '#ECDCFF',
+        'success': '#3D4B39',
+        'on-success': '#FFFFFF',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'breath-cycle': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'breath-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'breath-cycle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes gentlePulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+    .dot-pulse-1 { animation: gentlePulse 1.6s ease-in-out infinite; }
+    .dot-pulse-2 { animation: gentlePulse 1.6s ease-in-out 0.25s infinite; }
+    .dot-pulse-3 { animation: gentlePulse 1.6s ease-in-out 0.5s infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-[393px] mx-auto bg-gradient-to-b from-surface via-surface to-primary-container flex flex-col items-center justify-between px-page-margin py-12 relative overflow-hidden">
+    <div class="w-full flex justify-end">
+      <a href="../02-onboarding-welcome/OnboardingWelcome.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-md">Continue</span>
+      </a>
+    </div>
+
+    <div class="flex flex-col items-center text-center gap-gutter-lg my-auto w-full">
+      <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden bg-surface-container-lowest shadow-md border border-outline-variant relative">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbKEQQpcNeN7y8eCJJy0OOQBY_TgvxMWsvEO7CJIRYLoPZLtl3ZMCvBjgOTOporPFkw2jpW0_yF8CYkoORBDx69b0s6Y33TIx5b_Qi1cHXQHlyzNFCGFUhqfgNRLBgLU99XNlf3uJoFdME99Mq3LN90U5K6CBlmWzf6yhFwnAdGT7ieLLAFEHMwlH9FkKsXk1QmwETd4dGl5pPSVUsqc3zhxrg8vsWDGQd1udfSqZ3fmGpMzujQacxHwyHbVMqiw" alt="Morning sunlight on eucalyptus and lavender" class="w-full h-full object-cover" data-stitch-original-src="3a8200b749c491b9===../../images/splash_sanctuary_hero.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface/70 via-transparent to-transparent"></div>
+        <div class="w-20 h-20 rounded-full bg-surface-container-lowest p-1.5 shadow-md border border-outline-variant absolute bottom-3 left-1/2 -translate-x-1/2 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2rJOF-1kymOgHfh0dT3L7cPE7Y91zoe7p5SHIJrW53jdCStNVKScQn2U0ok89ZUFBDtOAAdRUFt2owvcMuh4VWRrw-VSa278npVuLbUczC-bYelWalTFXOV9ZayLPMa1dXHDcVmwWbn0z_WXkcEigLci6WUgIF3TkNyz49ktOc2czuvWa3K7B6H_gnatPe_kJY5m9h8KYR5TXDoW-pd-Z0hIptZqJy140A0QJ29wE2prW8UuiCSNWCfuJfGHX0N01nSS2" alt="MindNest botanical nest illustration" class="w-full h-full object-cover rounded-full" data-stitch-original-src="5c2f082cfe5fc9d4===../../images/mindnest_botanical_splash.jpg">
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="w-14 h-14 rounded-xl bg-primary-container flex items-center justify-center shadow-sm border border-outline-variant">
+          <svg viewBox="0 0 48 48" class="w-9 h-9 text-on-surface" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="MindNest logo">
+            <path d="M10 27c0 7.5 6.3 13 14 13s14-5.5 14-13"></path>
+            <path d="M13 31c3 2.5 7 3.8 11 3.8s8-1.3 11-3.8"></path>
+            <path d="M24 27c-4.5-3.2-7-6.8-7-10.2 0-2.6 2-4.8 4.6-4.8 1.4 0 2.4.7 2.4 1.8 0-1.1 1-1.8 2.4-1.8 2.6 0 4.6 2.2 4.6 4.8 0 3.4-2.5 7-7 10.2z" fill="#C8D8C0" stroke="currentColor"></path>
+            <path d="M24 12c2-3.5 5.5-5 9-4.5-.5 3.5-2.8 6.3-6.2 7"></path>
+          </svg>
+        </div>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tracking-widest text-on-surface mt-1">MINDNEST</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-[260px] text-pretty">Your mind deserves a little space.</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center gap-gutter-md">
+      <div class="flex items-center gap-2" aria-label="Loading MindNest">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary dot-pulse-1"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-secondary dot-pulse-2"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-primary dot-pulse-3"></span>
+      </div>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">A Smart Wellbeing Companion</span>
+    </div>
+  </main>
+
+
+</body></html>

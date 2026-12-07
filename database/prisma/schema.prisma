@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                     String              @id @default(cuid())
+  email                  String              @unique
+  passwordHash           String
+  name                   String              @default("")
+  role                   String              @default("member") // "member" | "admin"
+  intention              String              @default("overthinking")
+  dailyGoalMinutes       Int                 @default(5)
+  darkMode               Boolean             @default(false)
+  hasCompletedOnboarding Boolean             @default(false)
+  createdAt              DateTime            @default(now())
+  updatedAt              DateTime            @updatedAt
+  checkIns               MoodCheckIn[]
+  journalEntries         JournalEntry[]
+  breathLogs             BreathSessionLog[]
+  windDownTasks          WindDownTaskState[]
+}
+
+model MoodCheckIn {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mood      String
+  note      String   @default("")
+  dateKey   String
+  createdAt DateTime @default(now())
+
+  @@index([userId, dateKey])
+}
+
+model JournalEntry {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String
+  content    String
+  promptUsed String?
+  mood       String
+  dateKey    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId, dateKey])
+}
+
+model BreathSessionLog {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  patternId       String
+  patternName     String
+  minutes         Int
+  cyclesCompleted Int
+  dateKey         String
+  createdAt       DateTime @default(now())
+
+  @@index([userId, dateKey])
+}
+
+model WindDownTaskState {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId    String
+  label     String
+  detail    String
+  completed Boolean  @default(false)
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, taskId])
+}
+
+model BreathingPatternContent {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  cadenceLabel  String
+  description   String
+  bestFor       String
+  inhaleSec     Int
+  holdTopSec    Int      @default(0)
+  exhaleSec     Int
+  holdBottomSec Int      @default(0)
+  defaultCycles Int      @default(4)
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  updatedAt     DateTime @updatedAt
+}
+
+model JournalPromptContent {
+  id         String   @id @default(cuid())
+  promptText String   @unique
+  category   String   @default("reflection")
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model WaitlistLead {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  intention String   @default("overthinking")
+  source    String   @default("website")
+  status    String   @default("new") // "new" | "invited" | "onboarded"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

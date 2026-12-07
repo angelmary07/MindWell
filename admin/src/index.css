@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #B8A5D3;
+  --color-primary-container: #EDE7F6;
+  --color-primary-deep: #675780;
+  --color-secondary: #C8D8C0;
+  --color-secondary-container: #E5F6DD;
+  --color-surface: #F7F5F9;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface: #2B2435;
+  --color-on-surface-muted: #655A71;
+  --color-outline: #E5E0EC;
+}
+
+html {
+  font-family: "DM Sans", sans-serif;
+  background-color: #F7F5F9;
+  color: #2B2435;
+  -webkit-font-smoothing: antialiased;
+}

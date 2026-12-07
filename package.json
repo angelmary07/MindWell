@@ -1,0 +1,17 @@
+{
+  "name": "mindnest-ecosystem",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "setup": "npm --prefix database install && npm --prefix database run setup && npm --prefix app install && npm --prefix website install && npm --prefix admin install",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix database run build && npm --prefix app run build && npm --prefix website run build && npm --prefix admin run build",
+    "test": "npm --prefix database test",
+    "lint": "npm --prefix database run lint && npm --prefix app run lint && npm --prefix website run lint && npm --prefix admin run lint"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20"
+  }
+}

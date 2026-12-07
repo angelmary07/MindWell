@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-lavender: #B8A5D3;
+  --color-light-lavender: #EDE7F6;
+  --color-sage-green: #C8D8C0;
+  --color-warm-cream: #FFF7EB;
+  --color-deep-plum: #554A61;
+  --color-soft-grey: #E8E4E9;
+
+  --color-primary: #B8A5D3;
+  --color-on-primary: #221439;
+  --color-primary-container: #EDE7F6;
+  --color-on-primary-container: #38294F;
+  --color-primary-deep: #675780;
+  --color-on-primary-deep: #FFFFFF;
+
+  --color-secondary: #C8D8C0;
+  --color-on-secondary: #121F10;
+  --color-secondary-container: #E5F6DD;
+  --color-on-secondary-container: #273423;
+
+  --color-tertiary: #554A61;
+  --color-on-tertiary: #FFFFFF;
+
+  --color-surface: #FFF7EB;
+  --color-on-surface: #554A61;
+  --color-on-surface-muted: #655A71;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F8F0E4;
+  --color-surface-container: #EDE7F6;
+  --color-surface-container-high: #E8E4E9;
+  --color-outline: #998CA5;
+  --color-outline-variant: #E8E4E9;
+
+  --color-night-surface: #221439;
+  --color-on-night-surface: #F7EDFF;
+  --color-night-container: #38294F;
+  --color-on-night-container: #ECDCFF;
+
+  --color-success: #3D4B39;
+  --color-warning: #8C5A00;
+  --color-error: #BA1A1A;
+
+  --font-display: "Poppins", sans-serif;
+  --font-body: "DM Sans", "Poppins", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #FFF7EB;
+    color: #554A61;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark {
+    background-color: #221439;
+    color: #F7EDFF;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color 280ms cubic-bezier(0.2, 0, 0, 1), color 280ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.dot-pulse-1 {
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+.dot-pulse-2 {
+  animation: gentlePulse 1.6s ease-in-out 0.25s infinite;
+}
+
+.dot-pulse-3 {
+  animation: gentlePulse 1.6s ease-in-out 0.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-pulse-1,
+  .dot-pulse-2,
+  .dot-pulse-3 {
+    animation: none;
+    opacity: 0.9;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
