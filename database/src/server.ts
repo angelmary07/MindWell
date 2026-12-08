@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { createApp } from './app.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, '../../.env.local') });
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const app = createApp();
